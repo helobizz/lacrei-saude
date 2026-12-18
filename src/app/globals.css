@@ -34,3 +34,18 @@ a {
   outline: 3px solid #28588A;
   outline-offset: 3px;
 }
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
