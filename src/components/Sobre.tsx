@@ -1,3 +1,4 @@
+
 import Image from "next/image";
 import styled from "styled-components";
 import { theme } from "@/styles/theme";
@@ -121,15 +122,17 @@ export default function Sobre() {
           <ImagemPrincipal
             src="/sobre-consulta.png"
             alt="Profissional de saúde conversando com uma pessoa durante uma consulta acolhedora."
-            width={520}
-            height={360}
+            width={450}
+            height={300}
+            sizes="(max-width: 768px) 100vw, 450px"
           />
 
           <ImagemSecundaria
             src="/sobre-comunidade.png"
             alt="Grupo diverso de pessoas reunidas em um ambiente acolhedor."
-            width={260}
-            height={190}
+            width={214}
+            height={143}
+            sizes="(max-width: 768px) 48vw, 214px"
           />
         </Imagens>
       </Conteudo>

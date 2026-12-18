@@ -111,7 +111,7 @@ const Botao = styled(Link)`
 export default function Hero() {
   return (
     <Secao>
-      <ImagemFundo src="/hero-lacrei.png" alt="" fill priority sizes="100vw" />
+      <ImagemFundo src="/hero-lacrei.png" alt="" fill priority sizes="100vw" preload />
 
       <Degrade />
 
