@@ -15,22 +15,35 @@ const Rodape = styled.footer`
 `;
 
 const Conteudo = styled.div`
+  position: relative;
   max-width: 1200px;
   width: 100%;
   margin: 0 auto;
   padding: 48px 24px;
-
-  border-top: 1px solid ${theme.colors.border.divider};
 
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
   gap: 40px;
 
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-top: 1px solid ${theme.colors.border.divider};
+  }
+
   @media (max-width: 768px) {
     padding: 40px 24px;
     flex-direction: column;
     gap: 32px;
+
+    &::before {
+      left: 24px;
+      right: 24px;
+    }
   }
 `;
 

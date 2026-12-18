@@ -48,4 +48,11 @@ body {
 
 main {
   flex: 1;
+  padding-bottom: 50px;
+
+  @media (max-width: 600px) {
+  main {
+    padding-bottom: 40px;
+  }
+}
 }

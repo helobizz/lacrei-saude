@@ -11,7 +11,7 @@ const Cabecalho = styled.header`
 const Conteudo = styled.div`
   width: 100%;
   margin: 0;
-  padding: 20px 100px;
+  padding: 30px 150px;
 
   display: flex;
   align-items: center;

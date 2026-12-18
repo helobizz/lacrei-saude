@@ -1,5 +1,9 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Sobre from "@/components/Sobre";
+import Pilares from "@/components/Pilares";
+import ChamadaFinal from "@/components/ChamadaFinal";
 
 export default function Home() {
   return (
@@ -7,7 +11,10 @@ export default function Home() {
       <Header />
 
       <main>
-        <h1>Lacrei Saúde</h1>
+        <Hero />
+        <Sobre />
+        <Pilares />
+        <ChamadaFinal />
       </main>
 
       <Footer />
