@@ -4,6 +4,9 @@ import styled from "styled-components";
 import { MapPin, UserRound } from "lucide-react";
 import { theme } from "@/styles/theme";
 import { profissionais } from "@/data/profissionais";
+import { useEffect, useRef, useState } from "react";
+import ModalProfissional from "@/components/ModalProfissional";
+import { Profissional } from "@/data/profissionais";
 
 const Secao = styled.section`
   width: 100%;
@@ -136,6 +139,16 @@ export default function ResultadosBusca({
   localizacao,
   modalidade,
 }: ResultadosBuscaProps) {
+  const [profissionalSelecionado, setProfissionalSelecionado] =
+    useState<Profissional | null>(null);
+  const botaoPerfilRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (profissionalSelecionado === null) {
+      botaoPerfilRef.current?.focus();
+    }
+  }, [profissionalSelecionado]);
+
   const profissionaisFiltrados = profissionais.filter((profissional) => {
     const correspondeAoTermo =
       profissional.nome.toLowerCase().includes(termo.toLowerCase()) ||
@@ -183,7 +196,15 @@ export default function ResultadosBusca({
 
                 <Modalidade>{profissional.modalidade}</Modalidade>
 
-                <Botao type="button">Ver perfil</Botao>
+                <Botao
+                  type="button"
+                  onClick={(event) => {
+                    botaoPerfilRef.current = event.currentTarget;
+                    setProfissionalSelecionado(profissional);
+                  }}
+                >
+                  Ver perfil
+                </Botao>
               </Card>
             ))}
           </ListaCards>
@@ -192,6 +213,13 @@ export default function ResultadosBusca({
             Nenhum profissional encontrado. Tente alterar os termos da sua
             pesquisa ou os filtros.
           </p>
+        )}
+
+        {profissionalSelecionado && (
+          <ModalProfissional
+            profissional={profissionalSelecionado}
+            onFechar={() => setProfissionalSelecionado(null)}
+          />
         )}
       </Conteudo>
     </Secao>
