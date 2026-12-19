@@ -29,7 +29,7 @@ const LogoDesktop = styled.div`
 
   img:first-child {
     width: 36px;
-    height: 36px;
+    height: auto;
   }
 
   img:last-child {
@@ -118,25 +118,35 @@ export default function Header() {
   return (
     <Cabecalho>
       <Conteudo>
-        <LogoDesktop>
-          <Image src="/logo-ls.svg" alt="LS" width={36} height={36} />
+        <Link href="/" aria-label="Voltar para a página inicial">
+          <LogoDesktop>
+            <Image
+              src="/logo-ls.svg"
+              alt="LS"
+              width={36}
+              height={36}
+              style={{ width: "36px", height: "auto" }}
+            />
 
-          <Image
-            src="/logo-lacrei-saude.svg"
-            alt="Lacrei Saúde"
-            width={150}
-            height={36}
-          />
-        </LogoDesktop>
+            <Image
+              src="/logo-lacrei-saude.svg"
+              alt="Lacrei Saúde"
+              width={160}
+              height={36}
+              style={{ width: "160px", height: "auto" }}
+            />
+          </LogoDesktop>
 
-        <LogoMobile>
-          <Image
-            src="/logo-lacrei-saude.svg"
-            alt="Lacrei Saúde"
-            width={150}
-            height={36}
-          />
-        </LogoMobile>
+          <LogoMobile>
+            <Image
+              src="/logo-lacrei-saude.svg"
+              alt="Lacrei Saúde"
+              width={150}
+              height={36}
+              style={{ width: "150px", height: "auto" }}
+            />
+          </LogoMobile>
+        </Link>
 
         <BotaoAjuda href="#ajuda" aria-label="Ajuda">
           <TextoAjuda>Ajuda</TextoAjuda>
