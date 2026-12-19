@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import styled from "styled-components";
 import { theme } from "@/styles/theme";
@@ -90,7 +89,7 @@ const ImagemSecundaria = styled(Image)`
   width: 48%;
   height: 190px;
   object-fit: cover;
-  border: 6px solid #F7FCFA;
+  border: 6px solid #f7fcfa;
   border-radius: 20px;
 
   @media (max-width: 768px) {
